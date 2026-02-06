@@ -1,0 +1,158 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💖 Valentine Surprise 💖</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffd6e8, #ff9fbf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  color: #7a003c;
+  z-index: 2;
+}
+
+/* 3D Box */
+.quote-box {
+  width: 320px;
+  padding: 30px;
+  margin: 0 auto 30px;
+  background: linear-gradient(145deg, #ff7aa2, #ffb6c9);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  transform: perspective(800px) rotateX(10deg);
+}
+
+.quote-box p {
+  color: white;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+.buttons {
+  position: relative;
+  height: 80px;
+}
+
+button {
+  padding: 14px 28px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: absolute;
+}
+
+#yesBtn {
+  background: #e6005c;
+  color: white;
+  left: 50%;
+  transform: translateX(-120px);
+  box-shadow: 0 10px 20px rgba(230,0,92,0.4);
+}
+
+#noBtn {
+  background: white;
+  color: #e6005c;
+  left: 50%;
+  transform: translateX(40px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Heart popup */
+.heart {
+  position: fixed;
+  font-size: 120px;
+  color: red;
+  animation: pop 0.6s ease, blink 1.5s infinite;
+  z-index: 5;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.bg-flash {
+  animation: flash 1s infinite;
+}
+
+@keyframes flash {
+  0% { background: #ffd6e8; }
+  50% { background: #ff6fa1; }
+  100% { background: #ffd6e8; }
+}
+
+  </style>
+</head>
+<body>  <div class="container">
+    <div class="quote-box">
+      <p>"Every heartbeat of mine whispers your name. 💕 Will you be my Valentine forever?"</p>
+    </div><h2>Do you love me? 💌</h2>
+
+<div class="buttons">
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 🤍</button>
+</div>
+
+  </div>  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+
+    // Move NO button away from cursor
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+
+    // YES button effect
+    yesBtn.addEventListener('click', () => {
+      document.body.classList.add('bg-flash');
+
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = '❤️';
+      heart.style.left = '50%';
+      heart.style.top = '50%';
+      heart.style.transform = 'translate(-50%, -50%)';
+
+      document.body.appendChild(heart);
+    });
+  </script><footer style="
+  position: fixed;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  color: #7a003c;
+  opacity: 0.8;
+">
+by  Binshad
+</footer></body>
+</html>
